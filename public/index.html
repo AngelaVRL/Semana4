@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personajes Rick and Morty</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3"></script>
+<script src="https://unpkg.com/pinia@2/dist/pinia.global.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+
+<div id="app">
+
+  <div class="container">
+
+  <h1>PERSONAJES</h1>
+  <h1>Rick and Morty</h1>
+
+  <!-- Buscador -->
+  <input 
+    type="text"
+    placeholder="Buscar personaje..."
+    v-model="store.search"
+  >
+
+  <!-- Filtro -->
+  <select v-model="store.filterStatus">
+    <option value="all">Todos</option>
+    <option value="Alive">Vivos</option>
+    <option value="Dead">Muertos</option>
+    <option value="unknown">Desconocido</option>
+  </select>
+
+  <!-- Orden -->
+  <select v-model="store.order">
+    <option value="asc">Nombre A-Z</option>
+    <option value="desc">Nombre Z-A</option>
+  </select>
+
+
+  <!-- MENSAJE SI NO HAY RESULTADOS -->
+ <p v-if="store.characters.length > 0 && store.filteredCharacters.length === 0">
+  No se encontraron resultados
+</p>
+
+
+  <!-- GRID DE PERSONAJES -->
+  <div class="grid">
+
+    <character-card
+      v-for="character in store.filteredCharacters"
+      :key="character.id"
+      :character="character"
+    >
+    </character-card>
+
+  </div>
+
+</div>
+</div>
+<script type="module" src="app.js"></script>
+
+
+</body>
+</html>
